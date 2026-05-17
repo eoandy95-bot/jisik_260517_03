@@ -1,0 +1,196 @@
+/* 
+  전체 스타일을 초기화하고 기본 폰트와 색상을 설정합니다. 
+  CSS 변수(:root)를 사용하여 색상을 관리하면 나중에 수정하기 매우 편리합니다.
+*/
+:root {
+    --primary-color: #ff6b6b; /* 주조색: 따뜻하고 입맛을 돋우는 붉은 계열 */
+    --primary-hover: #fa5252;
+    --bg-gradient-start: #fdfbfb;
+    --bg-gradient-end: #ebedee;
+    --text-color: #343a40;
+    --text-light: #868e96;
+    --card-bg: rgba(255, 255, 255, 0.95); /* 반투명한 흰색 (유리 질감 효과) */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-color);
+    /* 부드러운 그라데이션 배경을 설정합니다. */
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 화면 중앙에 위치할 앱 컨테이너 (카드 모양) */
+.app-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 450px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px var(--shadow-color);
+    padding: 40px 30px;
+    backdrop-filter: blur(10px); /* 배경을 살짝 흐리게 하는 유리 질감 효과 */
+    transition: transform 0.3s ease;
+}
+
+.app-container:hover {
+    transform: translateY(-5px); /* 마우스를 올렸을 때 살짝 떠오르는 효과 */
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.app-header h1 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.app-header p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+}
+
+.date-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+/* 날짜 입력창 스타일 */
+.date-input {
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    outline: none;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+.date-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1); /* 포커스 되었을 때 빛나는 효과 */
+    background-color: #fff;
+}
+
+/* 결과를 보여주는 영역 */
+.result-section {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 상태 메시지들 (로딩, 에러, 비었을 때) */
+.loading-spinner, .error-message, .empty-message {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-light);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* 로딩 애니메이션 동그라미 */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 107, 107, 0.2);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin 1s linear infinite; /* 계속 회전하는 애니메이션 */
+}
+
+.error-message p { color: #fa5252; }
+.empty-message p { color: #868e96; }
+
+/* 급식 메뉴 카드 */
+.meal-card {
+    background-color: #fff;
+    border: 1px solid #f1f3f5;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+    animation: slideUp 0.5s ease-out forwards; /* 아래에서 위로 나타나는 효과 */
+}
+
+.meal-date-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #f1f3f5;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.meal-menu-list {
+    list-style: none; /* 리스트 앞의 점(불릿) 제거 */
+}
+
+.meal-menu-list li {
+    padding: 10px 0;
+    font-size: 1.05rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+/* 메뉴 리스트 앞에 작은 아이콘(점) 추가 */
+.meal-menu-list li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-right: 10px;
+    line-height: 0;
+}
+
+/* 요소 숨기기 위한 유틸리티 클래스 */
+.hidden {
+    display: none !important;
+}
+
+/* === 애니메이션 정의 === */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

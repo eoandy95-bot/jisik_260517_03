@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 급식 정보</title>
+    <!-- 구글 폰트를 가져옵니다. 깔끔한 'Noto Sans KR' 폰트를 사용합니다. -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🍴 맛있는 급식 알리미</h1>
+            <p>원하는 날짜를 선택하여 급식 메뉴를 확인하세요!</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <label for="date-input" class="date-label">날짜 선택</label>
+                <!-- 날짜를 선택할 수 있는 달력 형태의 입력 칸입니다. -->
+                <input type="date" id="date-input" class="date-input">
+            </div>
+
+            <div class="result-section">
+                <!-- 데이터를 불러오는 동안 보여줄 로딩 화면입니다. -->
+                <div id="loading" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>맛있는 급식을 불러오는 중...</p>
+                </div>
+
+                <!-- 에러가 발생했을 때 보여줄 영역입니다. -->
+                <div id="error-message" class="error-message hidden">
+                    <p>급식 정보를 불러오는데 실패했습니다. 다시 시도해주세요.</p>
+                </div>
+
+                <!-- 급식 정보가 없을 때 보여줄 영역입니다. -->
+                <div id="empty-message" class="empty-message hidden">
+                    <p>선택하신 날짜에는 급식 정보가 없습니다. (휴일이거나 방학일 수 있어요!)</p>
+                </div>
+
+                <!-- 실제 급식 메뉴가 표시될 카드 형태의 컨테이너입니다. -->
+                <div id="meal-card" class="meal-card hidden">
+                    <h2 id="meal-date-title" class="meal-date-title"></h2>
+                    <ul id="meal-menu-list" class="meal-menu-list">
+                        <!-- 급식 메뉴가 이곳에 리스트 형태로 들어갑니다. -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
